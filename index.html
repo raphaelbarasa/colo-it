@@ -26,13 +26,9 @@
         var savedTheme = localStorage.getItem('colo-it-theme');
         if (savedTheme === 'dark' || savedTheme === 'light') {
           theme = savedTheme;
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          theme = 'dark';
         }
       } catch (e) {
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          theme = 'dark';
-        }
+        // Keep the default light theme when storage is unavailable.
       }
       document.documentElement.setAttribute('data-theme', theme);
     })();
